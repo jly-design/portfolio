@@ -1,0 +1,1 @@
+Get-ChildItem 'C:\Users\12039\Desktop\portfolio-deploy' -Recurse -File | Sort-Object Length -Descending | Select-Object -First 5 | ForEach-Object { "$([math]::Round($_.Length/1MB,2)) MB | $($_.FullName)" }
