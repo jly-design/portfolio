@@ -9,7 +9,9 @@
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
-      background: #080910;
+      background: linear-gradient(135deg, #080910 0%, #0c0f1f 30%, #080915 60%, #0a0c18 100%);
+      background-size: 400% 400%;
+      animation: bgShift 20s ease infinite;
       color: #fff;
       font-family: 'Noto Sans SC', 'Inter', -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -40,14 +42,18 @@
     a.page-logo:hover { color: #fff; }
 
     /* ── Video Background ── */
+    @keyframes bgShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
     .video-bg {
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
-      object-fit: cover;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.85;
+      background: radial-gradient(ellipse at 50% 50%, rgba(0,212,255,0.04) 0%, transparent 60%),
+                  radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.03) 0%, transparent 50%);
     }
 
     /* ── Nav ── */
@@ -306,6 +312,14 @@
       max-height: 75vh;
       border-radius: 12px;
       background: #000;
+    }
+    .bilibili-lightbox-frame {
+      width: 100%;
+      aspect-ratio: 16/9;
+      max-height: 75vh;
+      border-radius: 12px;
+      background: #000;
+      border: none;
     }
     .video-lightbox-title {
       font-size: 16px;
@@ -568,10 +582,8 @@
   <!-- Page Logo -->
   <a class="page-logo" href="#">portfolio</a>
 
-  <!-- Video Background -->
-  <video class="video-bg" autoplay muted loop playsinline>
-    <source src="11.mp4" type="video/mp4">
-  </video>
+  <!-- Animated Gradient Background -->
+  <div class="video-bg"></div>
 
   <!-- Navigation -->
   <nav>
@@ -732,10 +744,10 @@
       <div class="section-sub">MG动画 · 视频包装 · 动态LOGO · 短视频</div>
     </div>
     <div class="cards-grid row-4">
-      <div class="work-card video-card" onclick="openVideoLightbox('动态视觉/借灯预告片.mp4','借灯预告片')"><video class="card-video" muted autoplay loop playsinline src="动态视觉/借灯预告片.mp4"></video><div class="card-info"><div class="card-title">借灯预告片</div><div class="card-desc">品牌动态演绎</div><span class="card-tool">AE</span></div></div>
-      <div class="work-card video-card" onclick="openVideoLightbox('动态视觉/汽车广告.mp4','汽车广告')"><video class="card-video" muted autoplay loop playsinline src="动态视觉/汽车广告.mp4"></video><div class="card-info"><div class="card-title">汽车广告</div><div class="card-desc">产品说明动画</div><span class="card-tool">AE</span><span class="card-tool">C4D</span></div></div>
-      <div class="work-card video-card" onclick="openVideoLightbox('动态视觉/童心映忠魂预告.mp4','童心映忠魂预告')"><video class="card-video" muted autoplay loop playsinline src="动态视觉/童心映忠魂预告.mp4"></video><div class="card-info"><div class="card-title">童心映忠魂预告</div><div class="card-desc">栏目片头包装</div><span class="card-tool">AE</span></div></div>
-      <div class="work-card video-card" onclick="openVideoLightbox('动态视觉/键盘广告.mp4','键盘广告')"><video class="card-video" muted autoplay loop playsinline src="动态视觉/键盘广告.mp4"></video><div class="card-info"><div class="card-title">键盘广告</div><div class="card-desc">社媒短视频制作</div><span class="card-tool">剪映</span><span class="card-tool">AE</span></div></div>
+      <div class="work-card video-card" onclick="openBilibiliLightbox('BV1G3Jw6GEup','借灯预告片')"><iframe class="card-video" src="//player.bilibili.com/player.html?bvid=BV1G3Jw6GEup&amp;page=1&amp;autoplay=0" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="pointer-events:none;"></iframe><div class="card-info"><div class="card-title">借灯预告片</div><div class="card-desc">品牌动态演绎</div><span class="card-tool">AE</span></div></div>
+      <div class="work-card video-card" onclick="openBilibiliLightbox('BV1G3Jw6GExv','汽车广告')"><iframe class="card-video" src="//player.bilibili.com/player.html?bvid=BV1G3Jw6GExv&amp;page=1&amp;autoplay=0" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="pointer-events:none;"></iframe><div class="card-info"><div class="card-title">汽车广告</div><div class="card-desc">产品说明动画</div><span class="card-tool">AE</span><span class="card-tool">C4D</span></div></div>
+      <div class="work-card video-card" onclick="openBilibiliLightbox('BV1G3Jw6GEhY','童心映忠魂预告')"><iframe class="card-video" src="//player.bilibili.com/player.html?bvid=BV1G3Jw6GEhY&amp;page=1&amp;autoplay=0" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="pointer-events:none;"></iframe><div class="card-info"><div class="card-title">童心映忠魂预告</div><div class="card-desc">栏目片头包装</div><span class="card-tool">AE</span></div></div>
+      <div class="work-card video-card" onclick="openBilibiliLightbox('BV1MEJw6qEpL','键盘广告')"><iframe class="card-video" src="//player.bilibili.com/player.html?bvid=BV1MEJw6qEpL&amp;page=1&amp;autoplay=0" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="pointer-events:none;"></iframe><div class="card-info"><div class="card-title">键盘广告</div><div class="card-desc">社媒短视频制作</div><span class="card-tool">剪映</span><span class="card-tool">AE</span></div></div>
     </div>
   </section>
 
@@ -849,6 +861,7 @@
     <button class="lightbox-close" onclick="closeVideoLightbox()">✕</button>
     <div class="video-lightbox-inner">
       <video id="videoLightboxPlayer" controls autoplay playsinline></video>
+      <iframe id="bilibiliLightboxPlayer" class="bilibili-lightbox-frame" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="display:none;"></iframe>
       <div class="video-lightbox-title" id="videoLightboxTitle"></div>
     </div>
   </div>
@@ -918,15 +931,34 @@
     }
     function openVideoLightbox(src, title) {
       var player = document.getElementById('videoLightboxPlayer');
+      var iframe = document.getElementById('bilibiliLightboxPlayer');
+      iframe.style.display = 'none';
+      iframe.src = '';
+      player.style.display = '';
       player.src = src;
+      document.getElementById('videoLightboxTitle').textContent = title;
+      document.getElementById('videoLightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function openBilibiliLightbox(bvid, title) {
+      var player = document.getElementById('videoLightboxPlayer');
+      var iframe = document.getElementById('bilibiliLightboxPlayer');
+      player.style.display = 'none';
+      player.src = '';
+      iframe.style.display = 'block';
+      iframe.src = '//player.bilibili.com/player.html?bvid=' + bvid + '&page=1&autoplay=1';
       document.getElementById('videoLightboxTitle').textContent = title;
       document.getElementById('videoLightbox').classList.add('active');
       document.body.style.overflow = 'hidden';
     }
     function closeVideoLightbox() {
       var player = document.getElementById('videoLightboxPlayer');
+      var iframe = document.getElementById('bilibiliLightboxPlayer');
       player.pause();
       player.src = '';
+      player.style.display = '';
+      iframe.src = '';
+      iframe.style.display = 'none';
       document.getElementById('videoLightbox').classList.remove('active');
       document.body.style.overflow = '';
     }
