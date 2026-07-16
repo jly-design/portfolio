@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- v2026-07-03-19:36 双图灯箱修复+静态占位调试 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
@@ -9,9 +10,7 @@
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
-      background: linear-gradient(135deg, #080910 0%, #0c0f1f 30%, #080915 60%, #0a0c18 100%);
-      background-size: 400% 400%;
-      animation: bgShift 20s ease infinite;
+      background: #080910;
       color: #fff;
       font-family: 'Noto Sans SC', 'Inter', -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -42,18 +41,14 @@
     a.page-logo:hover { color: #fff; }
 
     /* ── Video Background ── */
-    @keyframes bgShift {
-      0%, 100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-    }
     .video-bg {
       position: fixed;
       top: 0; left: 0;
       width: 100%; height: 100%;
+      object-fit: cover;
       z-index: 0;
       pointer-events: none;
-      background: radial-gradient(ellipse at 50% 50%, rgba(0,212,255,0.04) 0%, transparent 60%),
-                  radial-gradient(ellipse at 80% 20%, rgba(139,92,246,0.03) 0%, transparent 50%);
+      opacity: 0.85;
     }
 
     /* ── Nav ── */
@@ -299,6 +294,24 @@
     }
     .video-card { overflow: hidden; }
     .video-card .card-info { padding: 16px; }
+    /* B站 iframe 响应式 */
+    .bili-card .card-info { padding: 16px; }
+    .bili-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #000;
+      overflow: hidden;
+    }
+    .bili-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
     .video-lightbox-inner {
       display: flex;
       flex-direction: column;
@@ -313,19 +326,118 @@
       border-radius: 12px;
       background: #000;
     }
-    .bilibili-lightbox-frame {
-      width: 100%;
-      aspect-ratio: 16/9;
-      max-height: 75vh;
-      border-radius: 12px;
-      background: #000;
-      border: none;
-    }
     .video-lightbox-title {
       font-size: 16px;
       color: #ffffff;
       font-weight: 500;
       text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+    .video-control-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 8px 14px;
+      background: rgba(0, 0, 0, 0.75);
+      border-radius: 0 0 12px 12px;
+      box-sizing: border-box;
+    }
+    .video-ctrl-btn {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: background 0.2s;
+    }
+    .video-ctrl-btn:hover { background: rgba(255, 255, 255, 0.25); }
+    .video-progress-wrap {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+      cursor: pointer;
+      position: relative;
+    }
+    .video-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00d4ff, #7c3aed);
+      border-radius: 3px;
+      transition: width 0.1s linear;
+    }
+    .video-time {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      min-width: 80px;
+      text-align: right;
+    }
+    /* Image Pair Lightbox (三维视觉双图灯箱) */
+    #imagePairLightbox {
+      display: none;
+      padding: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      text-align: left;
+    }
+    #imagePairLightbox.active { display: block; }
+    #imagePairLightbox .lightbox-close {
+      position: fixed;
+      z-index: 10;
+    }
+    .image-pair-container {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      padding: 60px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-sizing: border-box;
+    }
+    .image-pair-title {
+      font-size: 18px;
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 24px;
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+    .image-pair-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 900px;
+      width: 100%;
+    }
+    .image-pair-list img {
+      width: auto;
+      max-width: 100%;
+      max-height: none;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      background: #000;
+    }
+    .image-pair-list .image-pair-label {
+      color: rgba(255,255,255,0.7);
+      font-size: 13px;
+      text-align: center;
+      margin-top: -10px;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
     }
     .card-info {
       padding: 16px;
@@ -561,46 +673,292 @@
       text-shadow: 0 1px 3px rgba(0,0,0,0.5);
     }
 
-    /* ── Responsive ── */
-    @media (max-width: 900px) {
-      .cards-grid.row-3,
-      .cards-grid.row-4 { grid-template-columns: repeat(2, 1fr); }
-      .cards-grid.row-2 { grid-template-columns: repeat(2, 1fr); }
+    /* ── Mobile Hamburger Menu ── */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 8px;
+      z-index: 1002;
+      background: none;
+      border: none;
     }
-    @media (max-width: 600px) {
-      .section { padding: 60px 20px; }
-      nav { padding: 0 20px; }
-      .nav-menu { gap: 16px; }
+    .nav-hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .nav-hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+    .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* ── Mobile Menu Panel ── */
+    .mobile-nav-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(8,9,16,0.95);
+      backdrop-filter: blur(16px);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .mobile-nav-overlay.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      opacity: 1;
+    }
+    .mobile-nav-overlay a {
+      font-size: 18px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+      padding: 12px 32px;
+      border-radius: 100px;
+      transition: all 0.25s;
+      text-shadow: none;
+    }
+    .mobile-nav-overlay a:hover,
+    .mobile-nav-overlay a.active {
+      color: var(--cyan);
+      background: rgba(0,212,255,0.08);
+    }
+    .mobile-nav-overlay .btn-resume {
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    /* ════════════════════════════════
+       RESPONSIVE DESIGN (Mobile First)
+       ════════════════════════════════ */
+
+    /* Tablet & below */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; height: 64px; }
+      .nav-menu { gap: 18px; }
+      .nav-menu a { font-size: 12px; }
+      .btn-resume { padding: 8px 14px; font-size: 11px; }
+      .section { padding: 70px 28px; }
+      .section-header { margin-bottom: 44px; }
+      .section-title { font-size: clamp(24px, 4vw, 34px); }
       .cards-grid.row-3,
-      .cards-grid.row-4,
-      .cards-grid.row-2 { grid-template-columns: 1fr; }
+      .cards-grid.row-4 { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .modal-box { padding: 28px; max-height: 80vh; }
+      .modal-title { font-size: 18px; }
+      .modal-desc { font-size: 12px; margin-bottom: 20px; }
+      .modal-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      footer { padding: 56px 28px 44px; }
+      .contact-cards { gap: 14px; }
+      .contact-card { padding: 24px 16px; }
+      .brand-case .card-img { aspect-ratio: 16/10; }
+    }
+
+    /* Phone landscape / small tablet */
+    @media (max-width: 768px) {
+      /* Hide desktop nav menu, show hamburger */
+      .nav-menu { display: none !important; }
+      .btn-resume { display: none !important; }
+      .nav-hamburger { display: flex; }
+
+      nav { padding: 0 18px; height: 58px; }
+      a.page-logo { top: 15px; left: 18px; font-size: 11px; }
+
+      /* Hero */
+      .hero { min-height: auto; padding: 110px 22px 70px; }
+      .hero-badge { font-size: 10px; padding: 5px 12px; margin-bottom: 24px; letter-spacing: 0.06em; }
+      .hero h1 { font-size: clamp(28px, 8vw, 46px); margin-bottom: 16px; }
+      .hero-sub { font-size: 13px; line-height: 1.75; max-width: 420px; }
+      .hero-tags { gap: 8px; margin-top: 22px; justify-content: center; }
+      .hero-tag { font-size: 11px; padding: 5px 11px; }
+
+      /* Sections */
+      .section { padding: 55px 18px; }
+      .section-header { margin-bottom: 36px; }
+      .section-label { font-size: 10px; letter-spacing: 0.15em; }
+      .section-title { font-size: clamp(22px, 6vw, 30px); }
+      .section-sub { font-size: 13px; margin-top: 8px; }
+
+      /* Cards */
+      .cards-grid { gap: 12px; }
+      .work-card { border-radius: 12px; }
+      .work-card::before { border-radius: 12px; }
+      .card-img { border-radius: 10px 10px 0 0; }
+      .card-info { padding: 12px; }
+      .card-title { font-size: 13px; }
+      .card-desc { font-size: 11px; }
+      .card-tool { font-size: 9px; padding: 2px 6px; margin-top: 8px; }
+      .card-video { border-radius: 10px 10px 0 0; }
+
+      /* Modals */
+      .modal-box { padding: 20px; border-radius: 16px; max-height: 88vh; }
+      .modal-close { width: 32px; height: 32px; font-size: 14px; top: 12px; right: 14px; }
+      .modal-title { font-size: 17px; margin-bottom: 12px; }
+      .modal-desc { font-size: 12px; line-height: 1.7; margin-bottom: 16px; }
+      .modal-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+      /* Lightbox */
+      .lightbox { padding: 16px; }
+      .lightbox-close { width: 36px; height: 36px; top: 14px; right: 16px; font-size: 16px; }
+      .lightbox-img-wrap img { max-width: 90vw; }
+
+      /* Contact */
+      .contact-cards { grid-template-columns: 1fr; max-width: 320px; }
+      .contact-card { padding: 24px 20px; }
+
+      /* Footer */
+      footer { padding: 50px 18px 40px; }
+      .footer-links { gap: 16px; flex-wrap: wrap; }
+      .footer-copy { font-size: 11px; }
+
+      /* Brand case */
+      .brand-case .card-img { aspect-ratio: 16/9; }
+
+      /* Video lightbox mobile */
+      .video-lightbox-inner video { max-height: 35vh; border-radius: 8px; }
+      .video-lightbox-title { font-size: 14px; }
+      .image-pair-container { padding: 56px 12px 32px; }
+      .image-pair-title { font-size: 16px; margin-bottom: 18px; }
+      .image-pair-list { gap: 14px; }
+
+      /* 手机端隐藏视频背景，用静态图片 */
+      .video-bg { display: none !important; }
+      body {
+        background: #080910 url('portfolio-mobile-bg.png') center top / cover no-repeat fixed !important;
+      }
+    }
+
+    /* Phone portrait */
+    @media (max-width: 480px) {
+      nav { padding: 0 14px; height: 54px; }
+      a.page-logo { top: 13px; left: 14px; font-size: 10px; }
+      .nav-hamburger { padding: 6px; }
+      .nav-hamburger span { width: 18px; height: 1.8px; }
+
+      .hero { padding: 95px 16px 56px; }
+      .hero-badge { font-size: 9px; padding: 4px 10px; margin-bottom: 20px; }
+      .hero h1 { font-size: clamp(24px, 9vw, 38px); }
+      .hero-sub { font-size: 12.5px; max-width: 340px; }
+      .hero-tag { font-size: 10px; padding: 4px 9px; }
+
+      .section { padding: 44px 14px; }
+      .section-header { margin-bottom: 30px; }
+      .section-label { font-size: 9px; }
+      .section-title { font-size: clamp(20px, 7vw, 26px); }
+      .section-sub { font-size: 12px; }
+
+      .cards-grid { gap: 10px; }
+      .work-card { border-radius: 10px; }
+      .work-card::before { border-radius: 10px; }
+      .card-info { padding: 10px; }
+      .card-title { font-size: 12.5px; }
+      .card-desc { font-size: 10.5px; }
+      .card-tool { font-size: 8.5px; padding: 2px 5px; }
+
+      .modal-box { padding: 16px; border-radius: 14px; }
+      .modal-title { font-size: 16px; }
+      .modal-desc { font-size: 11.5px; line-height: 1.65; }
+      .modal-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .modal-grid img { border-radius: 8px; }
+
+      .lightbox { padding: 12px; }
+      .lightbox-close { width: 32px; height: 32px; font-size: 14px; }
+
+      .contact-card { padding: 20px 16px; }
+      .contact-icon { font-size: 24px; }
+      .contact-value { font-size: 12px; }
+
+      footer { padding: 42px 14px 36px; }
+      .footer-copy { font-size: 10px; }
+    }
+
+    /* ── Loading Screen ── */
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #080910;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    .page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--cyan, #00d4ff);
+      animation: loaderPulse 1.2s ease-in-out infinite;
+      box-shadow: 0 0 20px rgba(0,212,255,0.6);
+    }
+    @keyframes loaderPulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(2); opacity: 1; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Loading Screen -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader"></div>
+  </div>
+
   <!-- Page Logo -->
   <a class="page-logo" href="#">portfolio</a>
 
-  <!-- Animated Gradient Background -->
-  <div class="video-bg"></div>
+  <!-- Video Background -->
+  <video class="video-bg" autoplay muted loop playsinline>
+    <source src="11.mp4" type="video/mp4">
+  </video>
 
   <!-- Navigation -->
   <nav>
     <div></div>
     <div class="nav-menu">
       <a href="#brand">品牌全案</a>
+      <a href="#3d">三维视觉</a>
       <a href="#graphic">平面物料</a>
       <a href="#motion">动态视觉</a>
       <a href="#ecomm">电商视觉</a>
       <a href="#ip">IP设计</a>
       <a href="#contact">联系我</a>
     </div>
-    <a class="btn-resume" href="蒋玲艳简历.docx" download>
+    <a class="btn-resume" href="蒋玲艳简历.pdf" download="蒋玲艳简历.pdf">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       简历下载
     </a>
+    <button class="nav-hamburger" id="navHamburger" onclick="toggleMobileNav()" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
+
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-nav-overlay" id="mobileNavOverlay">
+    <a href="#brand" onclick="closeMobileNav()">品牌全案</a>
+    <a href="#3d" onclick="closeMobileNav()">三维视觉</a>
+    <a href="#graphic" onclick="closeMobileNav()">平面物料</a>
+    <a href="#motion" onclick="closeMobileNav()">动态视觉</a>
+    <a href="#ecomm" onclick="closeMobileNav()">电商视觉</a>
+    <a href="#ip" onclick="closeMobileNav()">IP设计</a>
+    <a href="#contact" onclick="closeMobileNav()">联系我</a>
+    <a class="btn-resume" href="蒋玲艳简历.pdf" download="蒋玲艳简历.pdf" onclick="closeMobileNav();">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      简历下载
+    </a>
+  </div>
 
   <!-- Hero -->
   <section class="hero">
@@ -612,11 +970,12 @@
       专注全场景视觉创意落地，熟练把控从创意构思到成品输出的整套创作流程，兼顾画面美感与落地实用性，擅长用多元视觉表现形式完成各类设计需求。
     </p>
     <div class="hero-tags">
-      <span class="hero-tag">品牌全案</span>
-      <span class="hero-tag">电商视觉</span>
-      <span class="hero-tag">IP设计</span>
-      <span class="hero-tag">AI影像</span>
-      <span class="hero-tag">动态视觉</span>
+      <span class="hero-tag" onclick="document.getElementById('brand')?.scrollIntoView({behavior:'smooth'})">品牌全案</span>
+      <span class="hero-tag" onclick="document.getElementById('3d')?.scrollIntoView({behavior:'smooth'})">三维视觉</span>
+      <span class="hero-tag" onclick="document.getElementById('graphic')?.scrollIntoView({behavior:'smooth'})">平面物料</span>
+      <span class="hero-tag" onclick="document.getElementById('ecomm')?.scrollIntoView({behavior:'smooth'})">电商视觉</span>
+      <span class="hero-tag" onclick="document.getElementById('ip')?.scrollIntoView({behavior:'smooth'})">IP设计</span>
+      <span class="hero-tag" onclick="document.getElementById('motion')?.scrollIntoView({behavior:'smooth'})">动态视觉</span>
     </div>
   </section>
 
@@ -643,6 +1002,24 @@
 
   <div class="section-divider"></div>
 
+  <!-- 三维视觉 -->
+  <section class="section" id="3d">
+    <div class="section-header">
+      <div class="section-label">3D Visual</div>
+      <div class="section-title">三维视觉</div>
+      <div class="section-sub">C4D / Blender 商业渲染 · 产品·场景·概念</div>
+    </div>
+    <div class="cards-grid row-3">
+      <div class="work-card" onclick="openImagePairLightbox(['三维视觉/化妆品.jpg','三维视觉/化妆品建模.jpg'],'化妆品')"><img class="card-img" src="三维视觉/化妆品建模.jpg" alt=""><div class="card-info"><div class="card-title">化妆品渲染</div><div class="card-desc">产品三维可视化</div><span class="card-tool">C4D</span></div></div>
+      <div class="work-card" onclick="openImagePairLightbox(['三维视觉/渲染花洒.jpg','三维视觉/建模花洒.jpg'],'花洒')"><img class="card-img" src="三维视觉/渲染花洒.jpg" alt=""><div class="card-info"><div class="card-title">花洒渲染</div><div class="card-desc">产品渲染视觉</div><span class="card-tool">C4D</span></div></div>
+      <div class="work-card" onclick="openImagePairLightbox(['三维视觉/拖把渲染.jpg','三维视觉/拖把建模.jpg'],'拖把')"><img class="card-img" src="三维视觉/拖把渲染.jpg" alt=""><div class="card-info"><div class="card-title">拖把渲染</div><div class="card-desc">家居产品渲染</div><span class="card-tool">C4D</span></div></div>
+      <div class="work-card video-card" onclick="openVideoLightbox('三维视觉/动效.mp4','动效')"><video class="card-video" muted autoplay loop playsinline src="三维视觉/动效.mp4"></video><div class="card-info"><div class="card-title">动效</div><div class="card-desc">MG动画制作</div><span class="card-tool">AE</span></div></div>
+      <div class="work-card video-card" onclick="openVideoLightbox('三维视觉/口红c4d动效.mp4','口红C4D动效')"><video class="card-video" muted autoplay loop playsinline src="三维视觉/口红c4d动效.mp4"></video><div class="card-info"><div class="card-title">口红C4D动效</div><div class="card-desc">C4D产品动画</div><span class="card-tool">C4D</span><span class="card-tool">AE</span></div></div>
+      <div class="work-card video-card" onclick="openVideoLightbox('三维视觉/手表C4D动效.mp4','手表C4D动效')"><video class="card-video" muted autoplay loop playsinline src="三维视觉/手表C4D动效.mp4"></video><div class="card-info"><div class="card-title">手表C4D动效</div><div class="card-desc">C4D静物动画</div><span class="card-tool">C4D</span><span class="card-tool">AE</span></div></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
 
   <!-- 平面物料 -->
   <section class="section" id="graphic">
@@ -744,10 +1121,10 @@
       <div class="section-sub">MG动画 · 视频包装 · 动态LOGO · 短视频</div>
     </div>
     <div class="cards-grid row-4">
-      <div class="work-card video-card" onclick="openBilibiliLightbox('BV1G3Jw6GEup','借灯预告片')"><iframe class="card-video" src="//player.bilibili.com/player.html?bvid=BV1G3Jw6GEup&amp;page=1&amp;autoplay=0" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="pointer-events:none;"></iframe><div class="card-info"><div class="card-title">借灯预告片</div><div class="card-desc">品牌动态演绎</div><span class="card-tool">AE</span></div></div>
-      <div class="work-card video-card" onclick="openBilibiliLightbox('BV1G3Jw6GExv','汽车广告')"><iframe class="card-video" src="//player.bilibili.com/player.html?bvid=BV1G3Jw6GExv&amp;page=1&amp;autoplay=0" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="pointer-events:none;"></iframe><div class="card-info"><div class="card-title">汽车广告</div><div class="card-desc">产品说明动画</div><span class="card-tool">AE</span><span class="card-tool">C4D</span></div></div>
-      <div class="work-card video-card" onclick="openBilibiliLightbox('BV1G3Jw6GEhY','童心映忠魂预告')"><iframe class="card-video" src="//player.bilibili.com/player.html?bvid=BV1G3Jw6GEhY&amp;page=1&amp;autoplay=0" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="pointer-events:none;"></iframe><div class="card-info"><div class="card-title">童心映忠魂预告</div><div class="card-desc">栏目片头包装</div><span class="card-tool">AE</span></div></div>
-      <div class="work-card video-card" onclick="openBilibiliLightbox('BV1MEJw6qEpL','键盘广告')"><iframe class="card-video" src="//player.bilibili.com/player.html?bvid=BV1MEJw6qEpL&amp;page=1&amp;autoplay=0" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="pointer-events:none;"></iframe><div class="card-info"><div class="card-title">键盘广告</div><div class="card-desc">社媒短视频制作</div><span class="card-tool">剪映</span><span class="card-tool">AE</span></div></div>
+      <div class="work-card video-card bili-card"><div class="bili-wrap"><iframe src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1G3Jw6GEup&p=1&autoplay=1&muted=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div><div class="card-info"><div class="card-title">借灯预告片</div><div class="card-desc">品牌动态演绎</div><span class="card-tool">AE</span></div></div>
+      <div class="work-card video-card bili-card"><div class="bili-wrap"><iframe src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1G3Jw6GExv&p=1&autoplay=1&muted=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div><div class="card-info"><div class="card-title">汽车广告</div><div class="card-desc">产品说明动画</div><span class="card-tool">AE</span><span class="card-tool">C4D</span></div></div>
+      <div class="work-card video-card bili-card"><div class="bili-wrap"><iframe src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1G3Jw6GEhY&p=1&autoplay=1&muted=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div><div class="card-info"><div class="card-title">童心映忠魂预告</div><div class="card-desc">栏目片头包装</div><span class="card-tool">AE</span></div></div>
+      <div class="work-card video-card bili-card"><div class="bili-wrap"><iframe src="https://player.bilibili.com/player.html?isOutside=true&bvid=BV1MEJw6qEpL&p=1&autoplay=1&muted=1&danmaku=0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe></div><div class="card-info"><div class="card-title">键盘广告</div><div class="card-desc">社媒短视频制作</div><span class="card-tool">剪映</span><span class="card-tool">AE</span></div></div>
     </div>
   </section>
 
@@ -859,14 +1236,55 @@
   <!-- Video Lightbox -->
   <div class="lightbox" id="videoLightbox" onclick="closeVideoLightbox()">
     <button class="lightbox-close" onclick="closeVideoLightbox()">✕</button>
-    <div class="video-lightbox-inner">
-      <video id="videoLightboxPlayer" controls autoplay playsinline></video>
-      <iframe id="bilibiliLightboxPlayer" class="bilibili-lightbox-frame" frameborder="0" allow="autoplay; fullscreen" allowfullscreen style="display:none;"></iframe>
+    <div class="video-lightbox-inner" onclick="event.stopPropagation()">
+      <div class="video-wrapper" style="position:relative; display:inline-block; max-width:100%;">
+        <video id="videoLightboxPlayer" autoplay playsinline style="width:100%; max-height:75vh; border-radius:12px 12px 0 0; background:#000; display:block;"></video>
+      </div>
+      <div class="video-control-bar" id="videoControlBar">
+        <button id="videoPlayBtn" onclick="toggleVideoPlay()" class="video-ctrl-btn" title="播放/暂停">▶</button>
+        <div class="video-progress-wrap" id="videoProgressWrap" onclick="seekVideo(event)">
+          <div class="video-progress-bar" id="videoProgressBar"></div>
+        </div>
+        <span class="video-time" id="videoTime">0:00 / 0:00</span>
+      </div>
       <div class="video-lightbox-title" id="videoLightboxTitle"></div>
     </div>
   </div>
 
+  <!-- Image Pair Lightbox (三维视觉双图) -->
+  <div class="lightbox" id="imagePairLightbox" onclick="closeImagePairLightbox()">
+    <button class="lightbox-close" onclick="closeImagePairLightbox()">✕</button>
+    <div class="image-pair-container" onclick="event.stopPropagation()">
+      <div class="image-pair-title" id="imagePairTitle"></div>
+      <div class="image-pair-list" id="imagePairList"></div>
+    </div>
+  </div>
+
   <script>
+    // ── Mobile Navigation ──
+    function toggleMobileNav() {
+      var overlay = document.getElementById('mobileNavOverlay');
+      var btn = document.getElementById('navHamburger');
+      var isActive = overlay.classList.contains('active');
+      if (isActive) {
+        closeMobileNav();
+      } else {
+        overlay.classList.add('active');
+        btn.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+    function closeMobileNav() {
+      var overlay = document.getElementById('mobileNavOverlay');
+      var btn = document.getElementById('navHamburger');
+      overlay.classList.remove('active');
+      btn.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    // Close mobile nav on escape
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeMobileNav();
+    });
     function openBrandModal() {
       document.getElementById('brandModal').classList.add('active');
       document.body.style.overflow = 'hidden';
@@ -923,6 +1341,7 @@
         document.querySelectorAll('.modal-overlay.active').forEach(function(m) { m.classList.remove('active'); });
         closeLightbox();
         closeVideoLightbox();
+        closeImagePairLightbox();
       }
     });
     function closeLightbox() {
@@ -931,38 +1350,121 @@
     }
     function openVideoLightbox(src, title) {
       var player = document.getElementById('videoLightboxPlayer');
-      var iframe = document.getElementById('bilibiliLightboxPlayer');
-      iframe.style.display = 'none';
-      iframe.src = '';
-      player.style.display = '';
+      var playBtn = document.getElementById('videoPlayBtn');
+      var progressBar = document.getElementById('videoProgressBar');
+      var timeEl = document.getElementById('videoTime');
       player.src = src;
       document.getElementById('videoLightboxTitle').textContent = title;
       document.getElementById('videoLightbox').classList.add('active');
       document.body.style.overflow = 'hidden';
+      // 重置控件
+      playBtn.textContent = '⏸';
+      progressBar.style.width = '0%';
+      timeEl.textContent = '0:00 / 0:00';
+      // 状态同步
+      player.onplay = function() { playBtn.textContent = '⏸'; };
+      player.onpause = function() { playBtn.textContent = '▶'; };
+      player.ontimeupdate = function() {
+        if (!player.duration) return;
+        var pct = (player.currentTime / player.duration) * 100;
+        progressBar.style.width = pct + '%';
+        timeEl.textContent = formatTime(player.currentTime) + ' / ' + formatTime(player.duration);
+      };
+      player.onloadedmetadata = function() {
+        timeEl.textContent = '0:00 / ' + formatTime(player.duration);
+      };
     }
-    function openBilibiliLightbox(bvid, title) {
+    function formatTime(sec) {
+      sec = Math.floor(sec);
+      var m = Math.floor(sec / 60);
+      var s = sec % 60;
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+    function seekVideo(e) {
       var player = document.getElementById('videoLightboxPlayer');
-      var iframe = document.getElementById('bilibiliLightboxPlayer');
-      player.style.display = 'none';
-      player.src = '';
-      iframe.style.display = 'block';
-      iframe.src = '//player.bilibili.com/player.html?bvid=' + bvid + '&page=1&autoplay=1';
-      document.getElementById('videoLightboxTitle').textContent = title;
-      document.getElementById('videoLightbox').classList.add('active');
-      document.body.style.overflow = 'hidden';
+      var wrap = document.getElementById('videoProgressWrap');
+      if (!player.duration) return;
+      var rect = wrap.getBoundingClientRect();
+      var ratio = (e.clientX - rect.left) / rect.width;
+      ratio = Math.max(0, Math.min(1, ratio));
+      player.currentTime = ratio * player.duration;
+    }
+    function toggleVideoPlay() {
+      var player = document.getElementById('videoLightboxPlayer');
+      if (player.paused) {
+        player.play();
+      } else {
+        player.pause();
+      }
     }
     function closeVideoLightbox() {
       var player = document.getElementById('videoLightboxPlayer');
-      var iframe = document.getElementById('bilibiliLightboxPlayer');
       player.pause();
       player.src = '';
-      player.style.display = '';
-      iframe.src = '';
-      iframe.style.display = 'none';
+      player.onplay = null;
+      player.onpause = null;
+      player.ontimeupdate = null;
+      player.onloadedmetadata = null;
       document.getElementById('videoLightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    function openImagePairLightbox(images, title) {
+      var lb = document.getElementById('imagePairLightbox');
+      var list = document.getElementById('imagePairList');
+      var titleEl = document.getElementById('imagePairTitle');
+      titleEl.textContent = title || '';
+      list.innerHTML = '';
+      var labels = ['渲染效果', '建模过程'];
+      for (var i = 0; i < images.length; i++) {
+        var label = document.createElement('div');
+        label.className = 'image-pair-label';
+        label.textContent = labels[i] || ('图片 ' + (i+1));
+        list.appendChild(label);
+        var img = document.createElement('img');
+        img.src = images[i];
+        img.alt = title + ' - ' + (i+1);
+        img.loading = 'lazy';
+        list.appendChild(img);
+      }
+      lb.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeImagePairLightbox() {
+      var lb = document.getElementById('imagePairLightbox');
+      if (!lb) return;
+      lb.classList.remove('active');
       document.body.style.overflow = '';
     }
   </script>
 
+  <script>
+    (function() {
+      var loader = document.getElementById('pageLoader');
+      var video = document.querySelector('.video-bg');
+      function hideLoader() {
+        if (loader) { loader.classList.add('hidden'); }
+      }
+      if (video) {
+        if (video.readyState >= 3) { hideLoader(); }
+        else {
+          video.addEventListener('canplaythrough', hideLoader, { once: true });
+          video.addEventListener('canplay', hideLoader, { once: true });
+        }
+      }
+      setTimeout(hideLoader, 5000);
+    })();
+  </script>
+
 </body>
 </html>
+<!-- VERSION: v2026-07-03-19:47 image-pair fix: width:auto+max-width:100% -->
+
+<!-- VERSION: v2026-07-03-19:51 video-lightbox: new control bar (play btn 36px + progress + time) -->
+
+<!-- VERSION: v2026-07-05-10:04 motion-section: 4 dynamic videos replaced with B站 iframes (BV1G3Jw6GEup/GExv/GEhY, BV1MEJw6qEpL) -->
+
+<!-- VERSION: v2026-07-05-10:09 motion-section: iframe src use https:// instead of // (file:// protocol fix) -->
+
+<!-- VERSION: v2026-07-05-10:12 motion-section: add autoplay=1&muted=1&danmaku=0 to remove center play button -->
+
+<!-- VERSION: v2026-07-16-09:32 resume updated to 蒋玲艳简历.pdf -->
